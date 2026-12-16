@@ -1,0 +1,61 @@
+<!-- views/error.ejs -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error <%= status %>
+    </title>
+    <style>
+        body {
+            font-family: sans-serif;
+            text-align: center;
+            padding: 50px;
+            background: #f8f9fa;
+            color: #333;
+        }
+
+        h1 {
+            font-size: 50px;
+            margin-bottom: 10px;
+            color: #dc3545;
+        }
+
+        p {
+            font-size: 20px;
+        }
+
+        pre {
+            background: #e9ecef;
+            padding: 15px;
+            text-align: left;
+            max-width: 600px;
+            margin: 20px auto;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+
+        a {
+            color: #007bff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Oops! Error <%= status %>
+    </h1>
+    <p>
+        <%= message %>
+    </p>
+
+    <!-- Render the stack trace only during local development for debugging -->
+    <% if (typeof stack !=='undefined' && stack) { %>
+        <pre><%= stack %></pre>
+        <% } %>
+
+           
+</body>
+
+</html>
