@@ -38,9 +38,28 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 app.use(morgan("dev"));
+const allowedOrigins = (process.env.CLIENT_URL || "")
+    .split(",")
+    .map((url) => url.trim().replace(/\/+$/, ""))
+    .filter(Boolean);
+
+const originRegex = process.env.CLIENT_ORIGIN_REGEX
+    ? new RegExp(process.env.CLIENT_ORIGIN_REGEX)
+    : null;
+
 app.use(
     cors({
-        origin: process.env.CLIENT_URL,
+        origin: (origin, callback) => {
+            if (!origin) return callback(null, true);
+            const normalizedOrigin = origin.replace(/\/+$/, "");
+            if (
+                allowedOrigins.includes(normalizedOrigin) ||
+                (originRegex && originRegex.test(normalizedOrigin))
+            ) {
+                return callback(null, true);
+            }
+            return callback(new Error("Not allowed by CORS"));
+        },
         credentials: true,
     })
 );
