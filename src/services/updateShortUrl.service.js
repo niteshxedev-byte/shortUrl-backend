@@ -10,8 +10,6 @@ import {
     parseExpireTime,
 } from "../utils/linkValidation.util.js";
 
-import { safeRedisDel } from "../config/redis.config.js";
-
 
 
 
@@ -101,10 +99,6 @@ export const updateShortUrlService = async (linkId, userId, { originalUrl, custo
         { $set: updates },
         { returnDocument: "after" }
     );
-    const oldCode = existingLink.shortUrl.split('/').filter(Boolean).pop();
-    const newCode = updateLink.shortUrl.split('/').filter(Boolean).pop();
-
-    await safeRedisDel(`short:${oldCode}`, `short:${newCode}`);
 
     return updateLink;
 

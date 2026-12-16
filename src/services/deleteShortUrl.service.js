@@ -2,7 +2,6 @@ import mongoose from "mongoose";
 import ShortUrl from "../models/shortUrl.model.js";
 import User from "../models/user.model.js";
 import { buildShortUrl } from "../utils/nanoid.util.js";
-import { safeRedisDel } from "../config/redis.config.js";
 
 /**
  * Deletes a short URL owned by `userId` (matched by ObjectId, full URL, or short code)
@@ -58,9 +57,6 @@ export const deleteShortUrlService = async (linkIdentifier, userId) => {
         { $pull: { linksCreated: deletedLink._id } },
         { returnDocument: "after" }
     ).select("-userPassword");
-
-    const code = deletedLink.shortUrl.split("/").filter(Boolean).pop();
-    await safeRedisDel(`short:${code}`);
 
     return {
         deletedLink,

@@ -9,7 +9,6 @@ import {authLimiter, apiLimiter, redirectLimiter} from "./src/middleware/rateLim
 
 import connectDatabase from "./src/config/mongo.config.js";
 import { verifyJwtToken } from "./src/utils/jwt.util.js";
-import { connectRedis } from "./src/config/redis.config.js";
 
 // Route modules
 import createShortUrlRoutes from "./src/routes/shortUrl.routes.js";
@@ -70,7 +69,6 @@ app.set("views", path.join(__dirname, "src", "views"));
 
 // ================= Database =================
 connectDatabase(process.env.MONGO_URI);
-connectRedis().catch((error)=>console.log("redis  connection falid ",error.message));
 
 // ================= Health & Auth Routes =================
 app.get("/", apiLimiter, (req, res) => {
